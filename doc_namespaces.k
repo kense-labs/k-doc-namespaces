@@ -14,3 +14,19 @@ fn resolve_name(src: const u8[:], id: i64, attribute: const u8[:], limit: i64, u
     let q = if attr { attribute } else { markup::name(src, n) };
     uri.append(ns::uri(src, nodes, attrs, data, id, q, attr)); local.append(ns::local(q)); return 0;
 }
+
+fn validate_namespaces(src: const u8[:], limit: i64, offset: i64&) -> i64 {
+    var nodes: markup::Node[>..] = []; var attrs: markup::Attr[>..] = []; var events: markup::Event[>..] = []; var data = str("");
+    let rc = markup::parse(src, limit, nodes, attrs, events, data, offset); if rc != 0 { return rc; }
+    return ns::validate(src, nodes, attrs, data, offset);
+}
+
+inline fn local_name(qname: const u8[:]) -> const u8[:] {
+    return ns::local(qname);
+}
+
+inline fn prefix_of(qname: const u8[:]) -> const u8[:] {
+    let idx = find(qname, ":");
+    if idx < 0 { return ""; }
+    return qname[..idx];
+}

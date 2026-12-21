@@ -15,4 +15,7 @@ fn main() {
         let ok = if valid { u[..] == want && l[..] == (if id == 0 { "!r" } else if id == 1 { "!g" } else { "!x" }) } else { u.len == 1 && l.len == 1 && rc == (if limit == 2 { 5 } else if pref && !outer { 6 } else { 8 }) };
         law(k, valid, rc == 0, ok); k += 1;
     } } } } } }
+    var off2 = 0;
+    let vrc = doc_namespaces::validate_namespaces("<r xmlns:p='u'><p:x/></r>", 3, off2);
+    law(k, true, vrc == 0, doc_namespaces::local_name("p:x") == "x" && doc_namespaces::prefix_of("p:x") == "p" && doc_namespaces::validate_namespaces("<p:x/>", 3, off2) == 6);
 }

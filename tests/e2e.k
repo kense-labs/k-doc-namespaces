@@ -18,5 +18,8 @@ fn main() {
     assert(doc_namespaces::resolve_name("<r>\xc2\x41</r>", 0, "", 1, ru, rl, off) == 4);
     assert(doc_namespaces::resolve_name("<r>bad&bogus;</r>", 0, "", 1, ru, rl, off) == 4);
     assert(doc_namespaces::namespaces_diagnostic(0) == "ok" && doc_namespaces::namespaces_diagnostic(1) == "malformed markup" && doc_namespaces::namespaces_diagnostic(2) == "mismatched close" && doc_namespaces::namespaces_diagnostic(3) == "duplicate attribute" && doc_namespaces::namespaces_diagnostic(4) == "invalid character or reference" && doc_namespaces::namespaces_diagnostic(5) == "depth exceeded");
+    assert(doc_namespaces::validate_namespaces(src, 3, off) == 0 && doc_namespaces::validate_namespaces("<p:x/>", 3, off) == 6);
+    assert(doc_namespaces::local_name("p:item") == "item" && doc_namespaces::local_name("item") == "item");
+    assert(doc_namespaces::prefix_of("p:item") == "p" && doc_namespaces::prefix_of("item") == "");
     print("E2E OK");
 }
