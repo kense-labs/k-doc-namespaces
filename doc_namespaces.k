@@ -2,7 +2,7 @@ namespace doc_namespaces;
 import std;
 import .internal.markup;
 import .internal.ns;
-fn namespaces_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "unbound prefix"; } if rc == 7 { return "reserved or empty namespace binding"; } if rc == 8 { return "unknown element or attribute"; } return markup::message(rc); }
+inline fn namespaces_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "unbound prefix"; } if rc == 7 { return "reserved or empty namespace binding"; } if rc == 8 { return "unknown element or attribute"; } return markup::message(rc); }
 // An empty attribute selects the element itself. Otherwise pass its lexical attribute name.
 fn resolve_name(src: const u8[:], id: i64, attribute: const u8[:], limit: i64, uri: u8[>..]&, local: u8[>..]&, offset: i64&) -> i64 {
     var nodes: markup::Node[>..] = []; var attrs: markup::Attr[>..] = []; var events: markup::Event[>..] = []; var data = str("");
