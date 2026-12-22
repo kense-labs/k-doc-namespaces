@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `0310fd6ea8d720a83cc01af58b7a4875e52a24fe`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a1205d7e957e50d384578562f6d97ff17097c856`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按 https://www.w3.org/TR/xml-names/ 处理作用域遮蔽、默认命名空间取消、无前缀属性和 xml 保留绑定。按元素先序编号及可选属性名返回 URI 和局部名。检查全文未绑定前缀与展开后重复属性。未检查 URI 语法、完整 Unicode 名称字符表和 DTD 默认属性。
-- [独立判据及枚举](model.k) 生成 128 个观察值，期望为真的有 36 个，为假的有 92 个。
+- [独立判据及枚举](model.k) 生成 129 个观察值，期望为真的有 37 个，为假的有 92 个。
 - 输入边界为有无前缀、两层声明开关、四个目标元素、元素或属性查询及两档深度，核对默认绑定、兄弟恢复、缺失与失败不写入。另测保留前缀、URI 转义、空文档和展开后冲突位置。
-- 契约文件 SHA-256 为 `071332b7cb872f7284b6afa433e83503a3a77d7c80de183bc6c81cd07bb13239`。
+- 契约文件 SHA-256 为 `f3a33bb49c998f4581b269248e8f6dfcacea35552d860872f59dd35e602adb28`。
 
 ## 结果
 
 ```text
-states: 255 generated, 128 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=127 Evaluate=127
-VERDICT: PASS
 states: 257 generated, 129 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=128 Evaluate=128
+VERDICT: PASS
+states: 259 generated, 130 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=129 Evaluate=129
 VERDICT: PASS
 ```
 
